@@ -33,8 +33,9 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 echo 'Analyzing source code'
+
                 withSonarQubeEnv('SonarQube') {
-                    bat 'mvn sonar:sonar -Dsonar.projectKey=Jenkins-Calculator'
+                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar -Dsonar.projectKey=Jenkins-Calculator'
                 }
             }
         }
