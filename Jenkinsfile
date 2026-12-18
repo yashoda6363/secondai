@@ -5,7 +5,6 @@ pipeline {
     environment {
         JAVA_HOME = 'C:\\Program Files\\Java\\jdk-25'
         MAVEN_HOME = 'C:\\Users\\Student-A\\.vscode\\extensions\\oracle.oracle-java-27.0.1\\nbcode\\java\\maven'
-
         PATH = "${JAVA_HOME}\\bin;${MAVEN_HOME}\\bin;${env.PATH}"
     }
 
@@ -51,7 +50,7 @@ pipeline {
                 echo 'Analyzing source code using SonarQube'
 
                 withSonarQubeEnv('SonarQube') {
-                    bat 'mvn sonar:sonar -Dsonar.projectKey=Jenkins-Calculator'
+                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.2.0.4988:sonar -Dsonar.projectKey=Jenkins-Calculator'
                 }
             }
         }
