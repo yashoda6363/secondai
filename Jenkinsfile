@@ -1,66 +1,41 @@
-
 pipeline {
     agent any
 
-    tools {
-        jdk 'JDK25'
-        maven 'Maven-3.10'
+    environment {
+        JAVA_HOME = 'C:\\Program Files\\Java\\jdk-25.0.5.0.3'
+        PATH = "${JAVA_HOME};${JAVA_HOME}\\bin;C:\\Users\\ruthi\\Downloads\\apache-maven-3.10.2-bin\\apache-maven-3.10.2\\bin;${env.PATH}"
     }
 
     stages {
-
-        stage('Git Checkout') {
+        stage('Checkout') {
             steps {
-                echo 'Downloading source code from GitHub'
                 checkout scm
+            }
+        }
+
+        stage('Check Versions') {
+            steps {
+                bat 'java -version'
+                bat 'mvn -version'
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Compiling Java application'
                 bat 'mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Running JUnit test cases'
                 bat 'mvn test'
-            }
-        }
-
-        stage('SonarQube Analysis') {
-            steps {
-                echo 'Analyzing source code'
-
-                withSonarQubeEnv('SonarQube') {
-                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar -Dsonar.projectKey=Jenkins-Calculator'
-                }
             }
         }
 
         stage('Package') {
             steps {
-                echo 'Creating JAR package'
                 bat 'mvn package'
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'BUILD SUCCESSFUL!'
-            echo 'All stages completed successfully.'
-        }
-
-        failure {
-            echo 'BUILD FAILED!'
-            echo 'Check the Jenkins Console Output for errors.'
-        }
-
-        always {
-            echo 'Jenkins pipeline execution completed.'
         }
     }
 }
